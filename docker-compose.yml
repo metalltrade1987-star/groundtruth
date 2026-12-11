@@ -1,0 +1,16 @@
+services:
+  groundtruth:
+    build: .
+    ports:
+      - "8100:8100"
+    volumes:
+      - gt-data:/data
+    environment:
+      # LLM-бэкенд на хост-машине (локальный Strata); для Ollama: http://host.docker.internal:11434/v1
+      GT_LLM_BASE_URL: ${GT_LLM_BASE_URL:-http://host.docker.internal:8080/v1}
+      GT_LLM_MODEL: ${GT_LLM_MODEL:-qwen4-35b-a3b-ud-q4_k_xl}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  gt-data:

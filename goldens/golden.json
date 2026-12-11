@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "question": "Сколько приточных установок В1 1000 предусмотрено проектом?",
+      "expected_docs": [
+        "ventspec"
+      ],
+      "answer_keywords": [
+        "2"
+      ]
+    },
+    {
+      "question": "Какая производительность у установки В1?",
+      "expected_docs": [
+        "ventspec"
+      ],
+      "answer_keywords": [
+        "5000"
+      ]
+    },
+    {
+      "question": "Сколько нужно клапанов воздушных 245645-002?",
+      "expected_docs": [
+        "ventspec"
+      ],
+      "answer_keywords": [
+        "4"
+      ]
+    },
+    {
+      "question": "Согласно какому СП выполняется монтаж вентиляции?",
+      "expected_docs": [
+        "ventspec"
+      ],
+      "answer_keywords": [
+        "60.13330.2020"
+      ]
+    },
+    {
+      "question": "Какой предельный уровень шума для работающих установок?",
+      "expected_docs": [
+        "ventspec"
+      ],
+      "answer_keywords": [
+        "45"
+      ]
+    },
+    {
+      "question": "Как часто очищать фильтр угольный ФМК-10?",
+      "expected_docs": [
+        "notes"
+      ],
+      "answer_keywords": [
+        "6 месяцев"
+      ]
+    }
+  ]
+}
