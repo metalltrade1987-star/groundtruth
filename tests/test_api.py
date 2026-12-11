@@ -44,3 +44,11 @@ def test_ingest_query_trace_eval(settings):
     assert ev["retrieval_recall"] >= 0.9
     latest = client.get("/eval/latest").json()
     assert latest["n"] == 6
+
+
+def test_pdf_ingest(settings):
+    client = make_client(settings)
+    r = client.post("/ingest", json={"path": str(DOCS / "demo_spec.pdf")})
+    assert r.json()["chunks"] >= 1
+    r = client.post("/query", json={"question": "клапан воздушный 245645"})
+    assert r.json()["answer"]["sources"]

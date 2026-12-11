@@ -25,6 +25,13 @@ table{border-collapse:collapse;width:100%} td,th{border:1px solid #30363d;paddin
 </style></head><body>
 <h1>GroundTruth — RAG с измеримым качеством</h1>
 <div id="health"></div>
+<h2>Спросить свой вопрос</h2>
+<input id="q" placeholder="Вопрос по проиндексированным документам…" style="width:70%;padding:6px;background:#161b22;color:#e6edf3;border:1px solid #30363d">
+<button onclick="ask()" style="padding:6px 12px">Задать</button>
+<pre id="ans" style="white-space:pre-wrap"></pre>
+<script>
+function ask(){const q=document.getElementById('q').value;if(!q)return;fetch('/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})}).then(r=>r.json()).then(d=>{const a=d.answer;document.getElementById('ans').textContent=a.text+'\n\nИсточники: '+a.sources.map(s=>'['+s.n+'] '+s.doc).join(', ')+'\ntrace #'+d.trace_id+' · '+a.latency_ms+' ms · '+(a.tokens??'—')+' токенов';})}
+</script>
 <h2>Последний eval</h2><div id="eval">—</div>
 <h2>Трейсы запросов</h2><table id="traces"><tr><th>id</th><th>время</th><th>вопрос</th><th>latency</th><th>токены</th><th>источники</th></tr></table>
 <script>
@@ -73,7 +80,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def ingest(body: IngestIn):
         if body.path:
             p = Path(body.path)
-            text, doc_id = p.read_text(encoding="utf-8"), body.doc_id or p.stem
+            if p.suffix.lower() == ".pdf":
+                from pypdf import PdfReader
+
+                text = "\n".join((pg.extract_text() or "") for pg in PdfReader(str(p)).pages)
+            else:
+                text = p.read_text(encoding="utf-8")
+            doc_id = body.doc_id or p.stem
         elif body.text:
             text, doc_id = body.text, body.doc_id or "inline"
         else:

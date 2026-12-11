@@ -65,16 +65,18 @@ docker compose up --build                 # сервис на :8100, данны�
 
 ```bash
 curl -X POST :8100/ingest -d '{"path":"docs/ventspec.md"}'
+curl -X POST :8100/ingest -d '{"path":"docs/demo_spec.pdf"}'   # PDF поддерживаются
 curl -X POST :8100/query  -d '{"question":"Сколько клапанов 245645-002?"}'
 ```
 
-Дашборд на `/` показывает health, последний eval-отчёт и трейсы запросов.
+Дашборд на `/` показывает health, последний eval-отчёт и трейсы запросов,
+а также форму вопроса — можно проверять качество без терминала.
 
 ## API
 
 | Метод | Что делает |
 |---|---|
-| `POST /ingest` | индексирует документ (`path` или `text`) |
+| `POST /ingest` | индексирует документ (`path` .md/.txt/.pdf или `text`) |
 | `POST /query` | ответ с цитатами + sources + trace_id |
 | `POST /eval` | прогон golden-датасета, метрики, LLM-судья |
 | `GET /eval/latest` | последний сохранённый отчёт |
